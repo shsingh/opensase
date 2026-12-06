@@ -15,14 +15,22 @@ responsible disclosure until an advisory is published.
 **Post-quantum certificate — preferred** (RFC 9980 v6: ML-DSA-65+Ed25519 signing · ML-KEM-768+X25519 encryption subkey).
 
 - Fingerprint: `4782E4E6B734FCA0D5DA7EB134089DA2AA306113C755E8290C626905BA1E153E`
-- Fetch: <https://keys.openpgp.org/vks/v1/by-email/shain.singh@owasp.org>
-- Encrypt with current Sequoia tooling (`sq`, OpenSSL backend):
+- Fetch, verify, then encrypt (the fingerprint comparison after download is
+  mandatory: keyserver lookups by email are not authenticated, and
+  keys.openpgp.org cannot serve v6 certificates by fingerprint URL at
+  all — its by-fingerprint endpoint accepts 40-hex v4 fingerprints only):
 
   ```
-  sq encrypt --for 4782E4E6B734FCA0D5DA7EB134089DA2AA306113C755E8290C626905BA1E153E -o msg.pgp report.txt
+  curl -fsSL https://keys.openpgp.org/vks/v1/by-email/shain.singh@owasp.org -o shain-singh-pq.asc
+  sq inspect shain-singh-pq.asc   # fingerprint MUST match 4782E4E6… above
+  sq encrypt --for-file shain-singh-pq.asc -o msg.pgp report.txt
   ```
 
-- v6-9980-aware verifiers today: Sequoia (`sq`) and RNP 0.19 prerelease (Thunderbird's post-quantum pilot). GnuPG cannot parse v6 certificates yet — use the classical key below there.
+  Do not send reports through clients that auto-fetch keys by email
+  without fingerprint verification (e.g. Thunderbird's automatic mode).
+  Current v6-9980-aware verifiers: Sequoia (`sq`) and RNP 0.19 prerelease
+  (Thunderbird's post-quantum pilot). GnuPG cannot parse v6 certificates
+  yet — use the classical key below there.
 
 **Classical fallback** (RSA-4096, verifiable by GnuPG and all current OpenPGP tooling).
 
