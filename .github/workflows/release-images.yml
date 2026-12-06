@@ -171,6 +171,10 @@ jobs:
           merge-multiple: true
 
       - name: Import maintainer public key (pinned fingerprint, keys.openpgp.org)
+        # Release tags stay verified against this classical RSA key: GnuPG on
+        # ubuntu runners cannot import the RFC 9980 (v6) post-quantum contact
+        # certificate 4782E4E6B734FCA0D5DA7EB134089DA2AA306113C755E8290C626905BA1E153E
+        # yet (swap when runner gpg gains v6 support; see SECURITY.md).
         run: |
           curl -fsSL "https://keys.openpgp.org/vks/v1/by-fingerprint/9CB1781DC2BB28D37A0155DCAAF8226F3F4C1712" | gpg --import
           gpg --list-keys 9CB1781DC2BB28D37A0155DCAAF8226F3F4C1712
