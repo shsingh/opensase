@@ -23,7 +23,7 @@ repos:
   # shell scripts (nix/vpn-init.sh, nix/vpn-getclient.sh); Nix-side
   # entrypoints are writeShellApplication-built and checked at eval time
   - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: v0.11.0.1-1
+    rev: v0.12.0.1
     hooks:
       - id: shellcheck
         # vendored easyrsa upstream targets POSIX sh with bash-isms; it ships
